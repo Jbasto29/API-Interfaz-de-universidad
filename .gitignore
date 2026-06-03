@@ -1,0 +1,32 @@
+﻿# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+*.env
+.env
+venv/
+backend/venv/
+backend/universidad.db
+backend/__pycache__/
+backend/*.pyc
+# Node artifacts
+node_modules/
+frontend-react/node_modules/
+frontend-react/dist/
+frontend-react/.vite/
+frontend/node_modules/
+frontend/dist/
+# OS files
+*.log
+*.swp
+*.swo
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+# Editor folders
+.vscode/
+.idea/

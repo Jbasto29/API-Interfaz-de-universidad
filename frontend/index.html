@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad Digital - Sistema de Gestión</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- PANTALLA DE LOGIN -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <h1>🏫 Universidad Digital</h1>
+            <h2>Iniciar Sesión</h2>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="login-email" placeholder="admin@universidad.edu">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="login-password" placeholder="admin123">
+            </div>
+            <button class="btn btn-primary" onclick="login()">🔐 Iniciar Sesión</button>
+            <p style="margin-top:15px;color:#94a3b8;font-size:0.9em;">
+                Admin: admin@universidad.edu / admin123
+            </p>
+            <div id="login-error" style="color:#ef4444;margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <!-- SISTEMA PRINCIPAL -->
+    <div id="app-screen" style="display:none;">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎓 U. Digital</h2>
+                <p id="user-info" style="font-size:0.8em;color:#94a3b8;"></p>
+            </div>
+            <nav class="menu">
+                <a href="#" onclick="mostrarSeccion('dashboard')" class="menu-item active" id="btn-dashboard">📊 Dashboard</a>
+                <a href="#" onclick="mostrarSeccion('estudiantes')" class="menu-item" id="btn-estudiantes">👨‍🎓 Estudiantes</a>
+                <a href="#" onclick="mostrarSeccion('materias')" class="menu-item" id="btn-materias">📚 Materias</a>
+                <a href="#" onclick="mostrarSeccion('inscripciones')" class="menu-item" id="btn-inscripciones">📋 Inscripciones</a>
+                <a href="#" onclick="mostrarSeccion('notas')" class="menu-item" id="btn-notas">📝 Notas</a>
+                <a href="#" onclick="mostrarSeccion('usuarios')" class="menu-item" id="btn-usuarios" style="display:none;">👥 Usuarios</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-danger" onclick="logout()" style="width:100%;">🚪 Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <!-- DASHBOARD -->
+            <section id="seccion-dashboard" class="seccion active">
+                <h1>📊 Dashboard</h1>
+                <div class="stats-grid" id="stats-grid"></div>
+            </section>
+
+            <!-- ESTUDIANTES -->
+            <section id="seccion-estudiantes" class="seccion">
+                <h1>👨‍🎓 Estudiantes</h1>
+                <div class="grid-2col">
+                    <div class="panel">
+                        <h2>Agregar Estudiante</h2>
+                        <div class="form-group"><label>Nombre</label><input type="text" id="est-nombre"></div>
+                        <div class="form-group"><label>Apellido</label><input type="text" id="est-apellido"></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="est-email"></div>
+                        <div class="form-group"><label>Contraseña</label><input type="password" id="est-password" value="est123"></div>
+                        <button class="btn btn-success" onclick="crearEstudiante()">✅ Agregar Estudiante</button>
+                    </div>
+                    <div class="panel">
+                        <h2>Lista de Estudiantes</h2>
+                        <button class="btn btn-primary" onclick="cargarEstudiantes()" style="width:auto;">🔄 Actualizar</button>
+                        <div id="lista-estudiantes" class="lista-datos" style="margin-top:15px;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MATERIAS -->
+            <section id="seccion-materias" class="seccion">
+                <h1>📚 Materias</h1>
+                <div class="grid-2col">
+                    <div class="panel">
+                        <h2>Agregar Materia</h2>
+                        <div class="form-group"><label>Código</label><input type="text" id="mat-codigo"></div>
+                        <div class="form-group"><label>Nombre</label><input type="text" id="mat-nombre"></div>
+                        <div class="form-group"><label>Créditos</label><input type="number" id="mat-creditos" value="3"></div>
+                        <div class="form-group"><label>Profesor</label><input type="text" id="mat-profesor"></div>
+                        <div class="form-group"><label>Cupo máximo</label><input type="number" id="mat-cupo" value="30"></div>
+                        <button class="btn btn-success" onclick="crearMateria()">✅ Agregar Materia</button>
+                    </div>
+                    <div class="panel">
+                        <h2>Lista de Materias</h2>
+                        <button class="btn btn-primary" onclick="cargarMaterias()" style="width:auto;">🔄 Actualizar</button>
+                        <div id="lista-materias" class="lista-datos" style="margin-top:15px;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INSCRIPCIONES -->
+            <section id="seccion-inscripciones" class="seccion">
+                <h1>📋 Inscripciones</h1>
+                <div class="grid-2col">
+                    <div class="panel">
+                        <h2>Inscribir Estudiante</h2>
+                        <div class="form-group"><label>Estudiante</label><select id="ins-estudiante"><option value="">Seleccionar...</option></select></div>
+                        <div class="form-group"><label>Materia</label><select id="ins-materia"><option value="">Seleccionar...</option></select></div>
+                        <button class="btn btn-success" onclick="inscribir()">✅ Inscribir</button>
+                    </div>
+                    <div class="panel">
+                        <h2>Consultar Inscripciones</h2>
+                        <div class="form-group"><label>Estudiante</label><select id="buscar-ins-estudiante" onchange="cargarInscripciones()"><option value="">Seleccionar...</option></select></div>
+                        <div id="resultado-inscripciones"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NOTAS -->
+            <section id="seccion-notas" class="seccion">
+                <h1>📝 Calificaciones</h1>
+                <div class="grid-2col">
+                    <div class="panel">
+                        <h2>Registrar Nota</h2>
+                        <div class="form-group"><label>Inscripción ID</label><input type="number" id="nota-inscripcion" placeholder="ID de la inscripción"></div>
+                        <div class="form-group"><label>Nota (0-5)</label><input type="number" id="nota-valor" min="0" max="5" step="0.1"></div>
+                        <div class="form-group"><label>Tipo</label><select id="nota-tipo"><option value="parcial">Parcial</option><option value="final">Final</option></select></div>
+                        <button class="btn btn-success" onclick="registrarNota()">✅ Registrar Nota</button>
+                    </div>
+                    <div class="panel">
+                        <h2>Consultar Notas</h2>
+                        <div class="form-group"><label>Estudiante</label><select id="buscar-nota-estudiante" onchange="cargarNotas()"><option value="">Seleccionar...</option></select></div>
+                        <div id="resultado-notas"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- USUARIOS (SOLO ADMIN) -->
+            <section id="seccion-usuarios" class="seccion">
+                <h1>👥 Administrar Usuarios</h1>
+                <div class="grid-2col">
+                    <div class="panel">
+                        <h2>Crear Usuario</h2>
+                        <div class="form-group"><label>Nombre</label><input type="text" id="usr-nombre"></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="usr-email"></div>
+                        <div class="form-group"><label>Contraseña</label><input type="password" id="usr-password"></div>
+                        <div class="form-group"><label>Rol</label><select id="usr-rol"><option value="DOCENTE">👨‍🏫 Docente</option><option value="ESTUDIANTE">👨‍🎓 Estudiante</option></select></div>
+                        <button class="btn btn-success" onclick="crearUsuario()">✅ Crear Usuario</button>
+                    </div>
+                    <div class="panel">
+                        <h2>Usuarios Registrados</h2>
+                        <button class="btn btn-primary" onclick="cargarUsuarios()" style="width:auto;">🔄 Actualizar</button>
+                        <div id="lista-usuarios" class="lista-datos" style="margin-top:15px;"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <button class="btn-tema" onclick="toggleTema()" id="btn-tema">🌙</button>
+    <script src="script.js"></script>
+</body>
+</html>
